@@ -1,6 +1,6 @@
 import documentAvailability from "../public/documents/availability.json";
 import { useEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import {
   contact,
   experience,
@@ -12,7 +12,6 @@ import {
   type RecordEntry,
 } from "./content";
 import { Hero, docLink, type DocumentsAvailable } from "./Hero";
-import { Cursor } from "./scene/Interface";
 import { Skills } from "./Skills";
 import { Projects, ProjectArt } from "./Projects";
 import { Icon } from "./icons";
@@ -23,6 +22,20 @@ const nav = [
   ["research", "Research"],
   ["experience", "Experience"],
 ];
+function navigateSection(event: MouseEvent<HTMLElement>) {
+  const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  const section = document.getElementById(link.hash.slice(1));
+  if (!section || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (Math.abs(section.getBoundingClientRect().top) < innerHeight) return;
+  event.preventDefault();
+  document.startViewTransition(() => {
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    section.scrollIntoView({behavior:"instant",block:"start"});
+    section.setAttribute("tabindex","-1");
+    section.focus({preventScroll:true});
+  });
+}
 function Header() {
   const [open, setOpen] = useState(false),
     [current, select] = useState("home"),
@@ -76,13 +89,12 @@ function Header() {
       <a href="#main" className="skip">
         Skip to content
       </a>
-      <header className="top">
+      <header className="top" onClick={navigateSection}>
         <div className="wrap nav-wrap">
           <a className="brand" href="#home" aria-label="Thameem. Personal portfolio home">
             <img src="/mark.svg" width="38" height="38" alt="" />
             <span>
               THAMEEM<span className="brand-dot">.</span>
-              <small>PERSONAL PORTFOLIO</small>
             </span>
           </a>
           <nav
@@ -106,7 +118,6 @@ function Header() {
             href="#contact"
             onClick={() => setOpen(false)}
           >
-            <span className="connect-dot" />
             Let’s connect
           </a>
           <button
@@ -151,10 +162,6 @@ function Profile() {
   }, []);
   return (
     <section ref={profile} id="about" className="about section-block">
-      <svg className="profile-thread" data-profile-reveal viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
-        <path pathLength="1" d="M985 0 891 23H634L568 42H138L89 58H0" />
-        <path pathLength="1" d="M891 23 800 7H704L634 23M568 42 510 56H291L236 42" />
-      </svg>
       <div className="wrap">
         <SectionKicker>About me</SectionKicker>
         <div className="about-layout">
@@ -444,7 +451,6 @@ export default function App() {
           <a href="#home">Back to top</a>
         </div>
       </footer>
-      <Cursor />
     </>
   );
 }

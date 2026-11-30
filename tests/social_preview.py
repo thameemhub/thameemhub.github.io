@@ -13,7 +13,7 @@ with sync_playwright() as p:
       .hero{height:630px;min-height:630px;max-height:630px}
       .hero h1{font-size:108px}.hero-body{width:90%}.hero-text{width:62%}
       .portrait-frame{width:53%;bottom:-7%}.hero-script{font-size:44px}
-      .hero-text:after{content:'Mohammed Thameem Sulthan M';display:block;font-size:22px;margin-top:35px;color:#d4c7c8}
+
     """)
     page.locator(".hero").screenshot(path=Path(__file__).resolve().parents[1]/"public/images/social-preview.jpg",type="jpeg",quality=88)
     browser.close()

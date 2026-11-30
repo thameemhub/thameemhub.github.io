@@ -59,7 +59,7 @@ def test():
                 page.get_by_label("Examples per novel class").select_option("10")
                 assert "10 shots" in page.locator(".sample").inner_text()
             page.keyboard.press("Escape")
-            assert not page.get_by_role("dialog").count()
+            page.get_by_role("dialog").wait_for(state="detached")
         page.locator(".skill-network button").nth(1).focus()
         assert "Detectron2" in page.locator(".skill-details").inner_text()
         page.locator("summary").filter(has_text="Education").click()

@@ -68,22 +68,6 @@
   position: relative;
   background: #101012;
 }
-.profile-thread {
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: clamp(30px, 4.5vw, 64px);
-  fill: none;
-  stroke: #a34142;
-  pointer-events: none;
-}
-.profile-thread path {
-  vector-effect: non-scaling-stroke;
-  stroke-width: 1;
-}
-.profile-thread path + path {
-  stroke: #4f2b31;
-}
 .about h2 b, .about h2 em {
   display: block;
 }
@@ -91,13 +75,6 @@
   font-weight: inherit;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .profile-thread.profile-visible path {
-    stroke-dasharray: 1;
-    animation: profile-thread-draw 1.05s ease-out both;
-  }
-  .profile-thread.profile-visible path + path {
-    animation-delay: .15s;
-  }
   .about.entered .section-title {
     animation: none;
   }
@@ -116,10 +93,6 @@
   .about p.body-copy + p.profile-visible {
     animation-delay: .18s;
   }
-  @keyframes profile-thread-draw {
-    from { stroke-dashoffset: 1; }
-    to { stroke-dashoffset: 0; }
-  }
   @keyframes profile-line-in {
     from { clip-path: inset(0 0 100%); transform: translateY(.24em); }
     to { clip-path: inset(-.12em -.08em); transform: none; }
@@ -130,7 +103,7 @@
   }
 }
 .skills {
-  background: radial-gradient(ellipse at 75% 55%, #281418, #101013 68%);
+  background: transparent;
 }
 .skill-layout {
   grid-template-columns: 0.8fr 1.2fr;
@@ -174,7 +147,7 @@
 .skill-network {
   height: 365px;
   position: relative;
-  background: radial-gradient(ellipse at center, #8b3e4114, transparent 65%);
+  background: transparent;
 }
 .skill-network:before,
 .skill-network:after {
@@ -241,16 +214,18 @@
 .work-sticky {
   padding: clamp(55px, 7vw, 100px) 0;
 }
-.pinned {
+@media (min-width:960px) and (min-height:680px) and (prefers-reduced-motion:no-preference) {
+.projects {
   height: 285vh;
 }
-.pinned .work-sticky {
+.projects .work-sticky {
   position: sticky;
   top: 64px;
   min-height: calc(100vh - 64px);
   display: flex;
   align-items: center;
   padding: 26px 0;
+}
 }
 .work-head,
 .project-controls,
@@ -346,11 +321,6 @@
 }
 .work-visual .project-art {
   margin: 12px 0;
-}
-.visual-name {
-  font: 600 clamp(2.3rem, 4vw, 4rem) / 1 var(--heading);
-  color: #e2d9e4;
-  letter-spacing: -0.025em;
 }
 .work-info .section-kicker {
   color: var(--accent);
@@ -673,7 +643,7 @@ details[open] > summary svg {
   margin-top: 40px;
   padding: 32px;
   border: 1px solid #593337;
-  background: linear-gradient(120deg, #2c171a, #141114 75%);
+  background: transparent;
   display: grid;
   grid-template-columns: 1.5fr 1fr;
   gap: 8%;
@@ -723,7 +693,7 @@ details[open] > summary svg {
 }
 .contact {
   background:
-    radial-gradient(ellipse at 80% 110%, #421719, transparent 65%), #110d10;
+    #211215;
 }
 .closing-title {
   font: 700 clamp(3rem, 6.9vw, 7rem) / 0.93 var(--heading);
@@ -865,9 +835,6 @@ details[open] > summary svg {
   .work-visual {
     padding: 12px 15px;
   }
-  .visual-name {
-    font-size: 2rem;
-  }
   .work-info .section-kicker {
     font-size: 0.65rem;
   }
@@ -991,8 +958,4 @@ details[open] > summary svg {
   .section-title {
     font-size: 3.2rem;
   }
-}
-
-@media (max-width: 760px) {
-  .section-block {content-visibility:auto; contain-intrinsic-size:auto 620px;}
 }

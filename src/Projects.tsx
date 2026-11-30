@@ -319,12 +319,23 @@ function CaseDialog({
       trigger?.focus({ preventScroll: true });
     };
   }, []);
+  function closePanel() {
+    const panel = ref.current;
+    if (!panel || panel.dataset.closing) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return onClose();
+    panel.dataset.closing = "true";
+    const exit = panel.animate(
+      [{transform:"translateX(0)"},{transform:"translateX(100%)"}],
+      {duration:220,easing:"cubic-bezier(.4,0,.8,.3)",fill:"forwards"}
+    );
+    exit.onfinish = onClose;
+  }
   return (
     <dialog
       ref={ref}
-      onCancel={onClose}
+      onCancel={e => { e.preventDefault(); closePanel(); }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) closePanel();
       }}
       className="case-dialog"
       aria-labelledby="case-title"
@@ -335,7 +346,7 @@ function CaseDialog({
           <span className="mono">{p.chapter.toUpperCase()}</span>
           <button
             className="icon-btn"
-            onClick={onClose}
+            onClick={closePanel}
             autoFocus
             aria-label="Close case study"
           >
@@ -409,7 +420,6 @@ function Slide({
           <span>ILLUSTRATION</span>
         </div>
         <ProjectArt index={index} />
-        <span className="visual-name">{p.shortName}</span>
       </div>
       <div className="work-info">
         <div className="section-kicker">{p.chapter}</div>
@@ -497,13 +507,10 @@ export function Projects() {
     <section
       ref={ref}
       id="work"
-      className={"projects " + (pinned ? "pinned" : "")}
+      className="projects"
     >
       <div className="work-sticky">
         <div className="wrap">
-          <div className="section-kicker">
-            <i /> Selected projects
-          </div>
           <div className="work-head">
             <h2 className="section-title">
               Selected work<span>.</span>
