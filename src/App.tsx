@@ -69,7 +69,7 @@ function Research() {
         <div className="research-layout">
           <div className="research-fig">
             <div className="mono">INDUSTRIAL INSPECTION / SCHEMATIC</div>
-            <ProjectArt index={3} />
+            <ProjectArt id="few-shot" />
             <div className="pipeline mono">
               {[
                 "Dataset",

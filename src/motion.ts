@@ -14,7 +14,12 @@ let last = 0;
 let sequence = 0;
 let flight: ViewTransition | undefined;
 export const projectRoute = () =>
-  /^#project\/([\w-]+)(?:\/(architecture))?$/.exec(location.hash);
+  /^#project\/([\w-]+)(?:\/(architecture))?$/.exec(
+    location.hash.replace(
+      /^#project\/aria(?=\/|$)/,
+      "#project/voice-assistant",
+    ),
+  );
 export function navigate(hash: string) {
   const target = document.getElementById(hash.slice(1));
   if (hash === location.hash) {

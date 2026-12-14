@@ -1,36 +1,36 @@
 import { Heading } from "./Heading";
 import { useState } from "react";
-import { projects } from "./content";
+import { violet, syshealth, voiceAssistant, fewShot } from "./content";
 const clusters = [
   {
     name: "Machine learning",
     tools: ["XGBoost", "Python"],
-    work: [0, 1],
+    work: [violet, syshealth],
   },
   {
     name: "Computer vision",
     tools: ["Detectron2", "OpenCV", "PyTorch"],
-    work: [3],
+    work: [fewShot],
   },
   {
     name: "RAG & LLMs",
     tools: ["LangChain", "Qdrant", "Piper"],
-    work: [2],
+    work: [voiceAssistant],
   },
   {
     name: "Agentic systems",
     tools: ["Python", "LangChain"],
-    work: [1],
+    work: [syshealth],
   },
   {
     name: "Data science",
     tools: ["DuckDB", "Jupyter"],
-    work: [1, 3],
+    work: [syshealth, fewShot],
   },
   {
     name: "Backend systems",
     tools: ["FastAPI", "WebSocket"],
-    work: [0, 2],
+    work: [violet, voiceAssistant],
   },
 ];
 export function Skills() {
@@ -56,7 +56,7 @@ export function Skills() {
             </div>
             <p>
               Applied in{" "}
-              {c.work.map((i) => projects[i].shortName).join(" and ")}.
+              {c.work.map((project) => project.shortName).join(" and ")}.
             </p>
           </div>
         </div>

@@ -3,12 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import { projects, type CaseStudy } from "./content";
 import { Icon } from "./icons";
 import { closeProject, navigate, projectRoute } from "./motion";
-const sample = [
-  "https://example.test/inbox",
-  "Battery and thermal sample",
-  "How does retrieval work?",
-  "Novel class · no-cap",
-];
+const sample = {
+  violet: "https://example.test/inbox",
+  syshealth: "Battery and thermal sample",
+  "voice-assistant": "How does retrieval work?",
+  "few-shot": "Novel class · no-cap",
+};
 function Bottle({
   x = 0,
   y = 0,
@@ -35,10 +35,10 @@ function Bottle({
   );
 }
 export function ProjectArt({
-  index,
+  id,
   stage = 0,
 }: {
-  index: number;
+  id: CaseStudy["id"];
   stage?: number;
 }) {
   const bars = Array.from(
@@ -53,12 +53,12 @@ export function ProjectArt({
       viewBox="0 0 390 205"
       className="project-art"
       aria-label={
-        [
-          "Illustration of connected URL assessment stages",
-          "Synthetic component telemetry graph",
-          "Illustrative avatar wireframe and voice waveform",
-          "Schematic bottle inspection with bounding boxes",
-        ][index]
+        {
+          violet: "Illustration of connected URL assessment stages",
+          syshealth: "Synthetic component telemetry graph",
+          "voice-assistant": "Illustrative avatar wireframe and voice waveform",
+          "few-shot": "Schematic bottle inspection with bounding boxes",
+        }[id]
       }
       role="img"
     >
@@ -70,7 +70,7 @@ export function ProjectArt({
           <path key={i} d={"M0 " + i * 23 + "h390"} />
         ))}
       </g>
-      {index === 0 && (
+      {id === "violet" && (
         <g fill="none" stroke="currentColor">
           <g opacity=".47">
             {Array.from({ length: 12 }, (_, i) => {
@@ -106,7 +106,7 @@ export function ProjectArt({
           <path d="m185 96 7 8 14-18" strokeWidth="3" />
         </g>
       )}
-      {index === 1 && (
+      {id === "syshealth" && (
         <g fill="none" stroke="currentColor">
           <path d="M15 154H375" strokeDasharray="2 4" />
           {[0, 1, 2].map((j) => (
@@ -135,7 +135,7 @@ export function ProjectArt({
           </text>
         </g>
       )}
-      {index === 2 && (
+      {id === "voice-assistant" && (
         <g stroke="currentColor" fill="none">
           {bars.map((v, i) => (
             <path
@@ -153,7 +153,7 @@ export function ProjectArt({
           </g>
         </g>
       )}
-      {index === 3 && (
+      {id === "few-shot" && (
         <g>
           {[75, 194, 313].map((x, i) => (
             <g key={x}>
@@ -196,9 +196,8 @@ export function ProjectArt({
     </svg>
   );
 }
-function Demo({ index }: { index: number }) {
-  const p = projects[index],
-    [stage, setStage] = useState(0),
+function Demo({ project: p }: { project: CaseStudy }) {
+  const [stage, setStage] = useState(0),
     [running, run] = useState(false),
     [shots, setShots] = useState(5);
   useEffect(() => {
@@ -214,36 +213,36 @@ function Demo({ index }: { index: number }) {
       <div className="demo-label mono">
         <span className="signal" /> ILLUSTRATIVE SIMULATION
       </div>
-      <ProjectArt index={index} stage={stage} />
+      <ProjectArt id={p.id} stage={stage} />
       <div className="sample mono">
-        {sample[index]}
-        {index === 3 && " / " + shots + " shots"}
+        {sample[p.id]}
+        {p.id === "few-shot" && " / " + shots + " shots"}
       </div>
       <p className="demo-explanation">
         {
-          [
-            [
+          {
+            violet: [
               "A reserved example address enters the demonstration.",
               "The sequence groups illustrative URL features.",
               "Domain, certificate and classifier stages contribute signals.",
               "The example assessment collects the signals into an explanation.",
               "Sample outcome: the reader sees an explanation alongside the link.",
             ],
-            [
+            syshealth: [
               "Sample CPU 48 °C · GPU 43 °C · RAM 52% · Battery 84% · Storage 71% free.",
               "The chart shows an invented series of sensor readings.",
               "The estimator examines changes in component health over time.",
               "EDITH groups related samples for diagnostic review.",
               "Sample outcome: review the cooling trend before scheduling maintenance.",
             ],
-            [
+            "voice-assistant": [
               "A sample question asks how retrieval works.",
               "The retriever selects illustrative document passages.",
               "The response stage uses the retrieved passage as context.",
               "A synthetic waveform illustrates the speech stage.",
               "The abstract face illustrates where animation synchronizes with speech.",
             ],
-            [
+            "few-shot": [
               "The line shows original bottle schematics.",
               "Familiar classes include cap, label and not-crumbled.",
               "The selected support set contains " +
@@ -252,10 +251,10 @@ function Demo({ index }: { index: number }) {
               "The detector adapts to no-cap and crumbled examples.",
               "The outlines illustrate class-wise evaluation. No model inference runs here.",
             ],
-          ][index][stage]
+          }[p.id][stage]
         }
       </p>
-      {index === 3 && (
+      {p.id === "few-shot" && (
         <label className="shot-select">
           Examples per novel class{" "}
           <select
@@ -354,7 +353,7 @@ function CaseDialog({
         </div>
         <header className="case-cover">
           <div className="case-figure">
-            <ProjectArt index={selected.index} />
+            <ProjectArt id={p.id} />
           </div>
           <h2 id="case-title">{p.title}</h2>
         </header>
@@ -370,7 +369,7 @@ function CaseDialog({
           </button>
         </div>
         {tab === "architecture" ? (
-          <Demo index={selected.index} />
+          <Demo project={p} />
         ) : (
           <div className="case-copy">
             <h3>Problem</h3>
@@ -425,7 +424,7 @@ function Slide({
           <span>PROJECT {String(index + 1).padStart(2, "0")}</span>
           <span>{p.shortName}</span>
         </div>
-        <ProjectArt index={index} />
+        <ProjectArt id={p.id} />
       </button>
       <div className="work-info">
         <div className="section-kicker">{p.chapter}</div>

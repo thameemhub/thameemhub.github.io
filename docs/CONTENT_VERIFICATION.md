@@ -29,7 +29,7 @@ The CV describes detecting links in notifications and warning across Android, Ch
 
 The CV attributes predictive hardware monitoring and EDITH integration to the owner. The repository contains real Python hardware-monitoring, battery and SMART-storage modules, RUL and System Integrity Index calculators, forensic diagnostics, and an EDITH sensor monitor. Its requirements list PyQt6, psutil and DuckDB. Optional model-assisted explanations are separate from local monitoring. The portfolio uses illustrative health readings. Actual device lifetime, fault prediction accuracy and remediation success were not measured. [Repository at review](https://github.com/thameemhub/Syshealth_and_Edith/tree/ca4108f7602c759789660623c8aec514755f5d42)
 
-### ARIA
+### RAG-Based Voice Assistant
 
 Both PDFs attribute chatbot development and avatar integration to Thameem. The public project belongs to Lingesh’s GitHub account. A team contribution is supported, while module-level sole authorship is unestablished. The repository README, retrieval code, Piper streamer and browser viewer document Qdrant retrieval, sentence-level affect, speech generation, NVIDIA Audio2Face-3D and a Three.js/WebSocket viewer. The portfolio illustrates that pipeline without claiming a deployed conversational service. The repository asks users to contact the authors before external reuse. No project model or recording was copied. [Repository at review](https://github.com/LINGESH-0511/UPDATED-A2F-/tree/26ccf21e8b1c34d893d803ec2b67b6fa591ec89c)
 
@@ -41,7 +41,7 @@ The owner's repository has two notebooks and no root README. The primary noteboo
 
 The official Indian Patent Office Journal, issue 39/2026, Part I, printed page 121301 (PDF page 1122), identifies application **202641112208 A**. It records filing on **18 September 2026** and publication on **25 September 2026**. Field (71) lists Lingesh N, Mohammed Thameem Sulthan M and Sam V George as applicants. Field (72) lists **Sam V George** as inventor. The portfolio identifies Thameem as a **co-applicant** on a published application. A grant was not verified. [Official journal entry, page 1122](https://search.ipindia.gov.in/IPOJournal/Journal/ViewJournal?FileName=ipo-docs%5CIPIndia_Docs%5CPAT%5C2026%5C39_2026%5COfficial+Journal+%2839-2026%29+25.09.2026%29+1st+part.pdf#page=1122)
 
-The supplied CV labels all three applicants as inventors. The résumé also misspells Sam V George’s surname. The GitHub profile uses “patent holder” and the ARIA README describes a filing. The site follows the published official record. This application relates to the conversational avatar. The separate bottle-inspection journal manuscript remains in preparation.
+The supplied CV labels all three applicants as inventors. The résumé also misspells Sam V George’s surname. The GitHub profile uses “patent holder” and the RAG-Based Voice Assistant README describes a filing. The site follows the published official record. This application relates to the conversational avatar. The separate bottle-inspection journal manuscript remains in preparation.
 
 ## Document release
 

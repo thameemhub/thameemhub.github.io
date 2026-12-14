@@ -32,6 +32,7 @@ def test():
         screenshot(page, "desktop.png")
         assert page.get_by_role("heading", level=1).get_attribute("aria-label") == "Mohammed Thameem Sulthan M"
         assert page.locator(".work-slide").count() == 4
+        assert page.locator(".work-visual").evaluate_all("(items) => items.map(el => el.id)") == ["figure-voice-assistant", "figure-syshealth", "figure-few-shot", "figure-violet"]
         assert page.evaluate("Array.from(document.links).filter(a => a.getAttribute('href').startsWith('#')).every(a => document.getElementById(a.hash.slice(1)))")
         for kind,filename in [("resume","Mohammed Thameem Sulthan M - RESUME.pdf"),("cv","CV.pdf")]:
             assert page.request.get(BASE+"/documents/availability.json").json()[kind]
@@ -55,7 +56,7 @@ def test():
             page.get_by_role("button",name="Architecture",exact=True).click()
             page.get_by_role("button",name="Run sequence").click()
             page.wait_for_function("document.querySelector('.demo-controls output')?.textContent?.startsWith('5 / 5')")
-            if idx == 3:
+            if idx == 2:
                 page.get_by_label("Examples per novel class").select_option("10")
                 assert "10 shots" in page.locator(".sample").inner_text()
             page.keyboard.press("Escape")
