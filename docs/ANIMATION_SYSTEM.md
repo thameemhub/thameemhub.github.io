@@ -1,14 +1,10 @@
 # Motion and interaction
 
-The portrait and electric-red typography lead the opening. A single web is confined to the portrait side. The skippable session introduction shows the owner's name and discipline for approximately 1.85 seconds. Direct section links and reduced-motion visitors enter the content immediately.
+Section links use an 880 millisecond horizontal slide. Browser history determines its direction. The masthead stays in place. Scrolling retains its native speed as sections enter vertically. Heading lines reveal with an 80 millisecond stagger.
 
-## Navigation
+The full-screen menu opens from the top and retracts upwards. Each project illustration expands into its case study in browsers supporting view transitions. Escape and the close button return readers to the project. Each study also has a direct URL.
 
-Nearby links scroll naturally. For long jumps from the masthead, browsers supporting same-document view transitions keep the masthead steady while the content moves vertically by 18–24 pixels. Section focus, the URL fragment and browser history follow the destination. Browsers without the API use ordinary anchor navigation.
-
-## Reading work
-
-On wide, tall screens native scroll advances four project panels across a pinned stage. CSS reserves the stage height before JavaScript starts. Smaller screens offer the same projects through swipe and indexed controls. The architecture drawings are illustrative. A case study opens in a native dialog aligned to the right edge. Its entrance takes 380 milliseconds, its exit 220 milliseconds. Closing restores focus to the originating control. Reduced motion disables the slides.
+GSAP handles section entrances and fallback transitions. Desktop readers can scroll the project sequence. Touch and keyboard users can select projects through the index and directional controls. Reduced-motion visitors get immediate state changes.
 
 ## Reference and direction
 

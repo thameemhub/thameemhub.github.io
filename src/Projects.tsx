@@ -1,8 +1,10 @@
+import { Heading } from "./Heading";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { projects, type CaseStudy } from "./content";
 import { Icon } from "./icons";
-const accents = ["#bb95ec", "#85d4cf", "#83b7ec", "#e5a881"];
+import { closeProject, navigate, projectRoute } from "./motion";
+const accents = ["#76603f", "#655e4c", "#72614e", "#805e42"];
 const sample = [
   "https://example.test/inbox",
   "Battery and thermal sample",
@@ -95,7 +97,7 @@ export function ProjectArt({
             })}
           </g>
           <circle cx="195" cy="100" r="63" strokeDasharray="2 6" />
-          <path d="m195 48 42 23v50l-42 24-42-24V71z" fill="#201929" />
+          <path d="m195 48 42 23v50l-42 24-42-24V71z" fill="#E8DFD0" />
           <path
             d="m195 67 23 9v21c0 19-23 31-23 31s-23-12-23-31V76z"
             strokeWidth="2"
@@ -144,7 +146,7 @@ export function ProjectArt({
           <g transform="translate(195 83)">
             <path
               d="m-31-33 18-15h29l20 17-1 38-23 30h-20l-24-28z"
-              fill="#101722"
+              fill="#E8DFD0"
             />
             <path d="m-31-33 18 15 29-30-4 34 24-17M-32 9l19-27 12 21 13-17 23 21M-32 9l31-6 36 4m-36-4-7 34m7-34 13 34m-43-70 8 42 18 14 21-14 8-40" />
           </g>
@@ -171,7 +173,7 @@ export function ProjectArt({
                 width="78"
                 height="128"
                 fill="none"
-                stroke={i === 2 ? "#e74a41" : "currentColor"}
+                stroke={i === 2 ? "#76532d" : "currentColor"}
                 strokeDasharray={i === 2 ? "0" : "5 3"}
               />
               <text x={x - 36} y="183">
@@ -319,25 +321,18 @@ function CaseDialog({
       trigger?.focus({ preventScroll: true });
     };
   }, []);
-  function closePanel() {
-    const panel = ref.current;
-    if (!panel || panel.dataset.closing) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return onClose();
-    panel.dataset.closing = "true";
-    const exit = panel.animate(
-      [{transform:"translateX(0)"},{transform:"translateX(100%)"}],
-      {duration:220,easing:"cubic-bezier(.4,0,.8,.3)",fill:"forwards"}
-    );
-    exit.onfinish = onClose;
-  }
   return (
     <dialog
       ref={ref}
-      onCancel={e => { e.preventDefault(); closePanel(); }}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) closePanel();
+        if (e.target === e.currentTarget) onClose();
       }}
       className="case-dialog"
+      data-project={p.id}
       aria-labelledby="case-title"
       style={{ "--accent": accents[selected.index] } as CSSProperties}
     >
@@ -346,12 +341,15 @@ function CaseDialog({
           <span className="mono">{p.chapter.toUpperCase()}</span>
           <button
             className="icon-btn"
-            onClick={closePanel}
+            onClick={onClose}
             autoFocus
             aria-label="Close case study"
           >
             <Icon name="close" />
           </button>
+        </div>
+        <div className="case-figure">
+          <ProjectArt index={selected.index} />
         </div>
         <h2 id="case-title">{p.title}</h2>
         <div className="switches">
@@ -414,13 +412,19 @@ function Slide({
       aria-hidden={hidden || undefined}
       style={{ "--accent": accents[index] } as CSSProperties}
     >
-      <div className="work-visual">
+      <button
+        className="work-visual"
+        id={"figure-" + p.id}
+        tabIndex={hidden ? -1 : 0}
+        aria-label={"Open " + p.shortName + " case study"}
+        onClick={() => onOpen({ index, tab: "case" })}
+      >
         <div className="visual-meta mono">
           <span>PROJECT {String(index + 1).padStart(2, "0")}</span>
           <span>ILLUSTRATION</span>
         </div>
         <ProjectArt index={index} />
-      </div>
+      </button>
       <div className="work-info">
         <div className="section-kicker">{p.chapter}</div>
         <h3>{p.title}</h3>
@@ -468,6 +472,21 @@ export function Projects() {
     [pinned, pin] = useState(false),
     [selected, open] = useState<OpenCase | null>(null);
   useEffect(() => {
+    const sync = () => {
+      const route = projectRoute();
+      const index = projects.findIndex((p) => p.id === route?.[1]);
+      if (index < 0) {
+        open(null);
+        return;
+      }
+      setActive(index);
+      open({ index, tab: route?.[2] ? "architecture" : "case" });
+    };
+    sync();
+    window.addEventListener("portfolio-route", sync);
+    return () => window.removeEventListener("portfolio-route", sync);
+  }, []);
+  useEffect(() => {
     const mq = matchMedia(
       "(min-width:960px) and (min-height:680px) and (prefers-reduced-motion:no-preference)",
     );
@@ -504,17 +523,11 @@ export function Projects() {
     }
   }
   return (
-    <section
-      ref={ref}
-      id="work"
-      className="projects"
-    >
+    <section ref={ref} id="work" className="projects">
       <div className="work-sticky">
         <div className="wrap">
           <div className="work-head">
-            <h2 className="section-title">
-              Selected work<span>.</span>
-            </h2>
+            <Heading lines={["Selected work."]} />
             <div className="project-controls">
               <button
                 className="icon-btn"
@@ -565,7 +578,13 @@ export function Projects() {
                   p={p}
                   index={i}
                   hidden={i !== active}
-                  onOpen={open}
+                  onOpen={(value) =>
+                    navigate(
+                      "#project/" +
+                        projects[value.index].id +
+                        (value.tab === "architecture" ? "/architecture" : ""),
+                    )
+                  }
                 />
               ))}
             </div>
@@ -584,9 +603,7 @@ export function Projects() {
           </div>
         </div>
       </div>
-      {selected && (
-        <CaseDialog selected={selected} onClose={() => open(null)} />
-      )}
+      {selected && <CaseDialog selected={selected} onClose={closeProject} />}
     </section>
   );
 }

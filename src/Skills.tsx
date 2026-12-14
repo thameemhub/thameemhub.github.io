@@ -1,3 +1,4 @@
+import { Heading } from "./Heading";
 import { useState } from "react";
 import { projects } from "./content";
 const clusters = [
@@ -54,11 +55,7 @@ export function Skills() {
           <div className="section-kicker">
             <i /> Technical expertise
           </div>
-          <h2 className="section-title">
-            Connected
-            <br />
-            disciplines<span>.</span>
-          </h2>
+          <Heading lines={["Connected", "disciplines."]} />
           <p className="body-copy">
             Explore the tools and methods behind my projects.
           </p>
@@ -95,7 +92,7 @@ export function Skills() {
                     clusters[(i + 1) % 6].y
                   }
                   fill="none"
-                  stroke={selected === i ? "#e4534a" : "#493033"}
+                  stroke={selected === i ? "#A68A64" : "#D6CCBC"}
                   strokeWidth=".32"
                 />
               </g>

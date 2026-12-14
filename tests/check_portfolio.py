@@ -30,7 +30,7 @@ def test():
         page.evaluate("document.fonts.ready")
         check_layout(page, "desktop")
         screenshot(page, "desktop.png")
-        assert page.locator("h1").inner_text().replace("\n"," ") == "BUILDING INTELLIGENCE."
+        assert page.locator("h1").inner_text().replace("\n"," ") == "Building intelligence."
         assert page.locator(".work-slide").count() == 4
         assert page.evaluate("Array.from(document.links).filter(a => a.getAttribute('href').startsWith('#')).every(a => document.getElementById(a.hash.slice(1)))")
         for kind,filename in [("resume","Mohammed Thameem Sulthan M - RESUME.pdf"),("cv","CV.pdf")]:
@@ -50,7 +50,7 @@ def test():
             if idx == 0:
                 screenshot(page, "selected-work.png")
             slide.get_by_role("button",name="View case study").click()
-            assert page.get_by_role("dialog").is_visible()
+            page.get_by_role("dialog").wait_for(state="visible")
             assert "My contribution" in page.get_by_role("dialog").inner_text()
             page.get_by_role("button",name="Architecture",exact=True).click()
             page.get_by_role("button",name="Run sequence").click()
@@ -80,7 +80,7 @@ def test():
         screenshot(mp,"mobile.png")
         mp.get_by_role("button",name="Open navigation").click()
         mp.get_by_role("navigation").get_by_role("link",name="Work",exact=True).click()
-        assert not mp.get_by_role("navigation").is_visible()
+        mp.locator("#site-menu").wait_for(state="hidden")
         mp.get_by_role("button",name="Next project").click()
         mp.locator(".work-slide").nth(1).get_by_role("button",name="Explore architecture").click()
         assert "ILLUSTRATIVE SIMULATION" in mp.get_by_role("dialog").inner_text()
@@ -91,15 +91,9 @@ def test():
         mp.set_viewport_size({"width":768,"height":1024})
         check_layout(mp,"tablet")
         mobile.close()
-        fallback=browser.new_page()
-        fallback.add_init_script("""const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type.startsWith('webgl')?null:original.call(this,type,...args)}""")
-        fallback.goto(BASE)
-        fallback.get_by_role("button",name="Skip intro").click()
-        assert fallback.locator(".hero .web-scene svg").is_visible()
-        assert fallback.get_by_role("heading",level=1).is_visible()
         browser.close()
         assert not errors, errors
-        print("PASS: responsive pages, downloads, sessions, navigation, project dialogs, simulations, skills, timeline, reduced motion and WebGL fallback. No desktop browser errors.")
+        print("PASS: responsive pages, downloads, sessions, navigation, project dialogs, simulations, skills, timeline, reduced motion. No desktop browser errors.")
 
 if __name__=="__main__":
     test()

@@ -1,4 +1,3 @@
-import { WebScene } from "./scene/WebScene";
 import { Icon } from "./icons";
 import { contact } from "./content";
 export type DocumentsAvailable = { resume: boolean; cv: boolean };
@@ -15,21 +14,22 @@ export function docLink(type: "resume" | "cv", available: DocumentsAvailable) {
 export function Hero({ documents }: { documents: DocumentsAvailable }) {
   return (
     <section id="home" className="hero">
-      <WebScene />
       <div className="hero-body wrap">
         <div className="hero-text">
-          <div className="eyebrow">
-            {contact.name}
-          </div>
+          <div className="eyebrow">{contact.name}</div>
           <h1>
-            <span>BUILDING</span>
-            <span>
-              INTELLIGENCE<span className="period">.</span>
+            <span className="line">
+              <span className="line-inner">Building</span>
+            </span>
+            <span className="line">
+              <em className="line-inner">intelligence.</em>
             </span>
           </h1>
           <div className="hero-script">Beyond the ordinary.</div>
           <p>
-            I study AI &amp; Data Science in Chennai. My work explores how detectors learn from scarce examples and how assistants find evidence in documents.
+            I study AI &amp; Data Science in Chennai. My work explores how
+            detectors learn from scarce examples and how assistants find
+            evidence in documents.
           </p>
           <div className="hero-actions">
             <a className="btn primary" href="#work">
@@ -77,7 +77,8 @@ export function Hero({ documents }: { documents: DocumentsAvailable }) {
           </span>{" "}
           SCROLL TO EXPLORE
         </a>
-        <span className="hero-foot-line" /><span className="home-location">Chennai, India</span>
+        <span className="hero-foot-line" />
+        <span className="home-location">Chennai, India</span>
         <div className="socials">
           <a
             href={contact.github}

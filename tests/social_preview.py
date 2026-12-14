@@ -9,11 +9,9 @@ with sync_playwright() as p:
     page.goto(os.environ.get("PORTFOLIO_URL","http://127.0.0.1:4173")+"/#home",wait_until="networkidle")
     page.evaluate("document.fonts.ready")
     page.add_style_tag(content="""
-      .top,.hero-foot,.hero-actions,.hero-minor,.hero-text p,.portrait-id{display:none!important}
-      .hero{height:630px;min-height:630px;max-height:630px}
-      .hero h1{font-size:108px}.hero-body{width:90%}.hero-text{width:62%}
-      .portrait-frame{width:53%;bottom:-7%}.hero-script{font-size:44px}
-
+      .top,.hero-foot,.hero-actions,.hero-minor{display:none!important}
+      .hero-body{min-height:630px;padding-block:28px}
+      .hero h1{font-size:106px}
     """)
     page.locator(".hero").screenshot(path=Path(__file__).resolve().parents[1]/"public/images/social-preview.jpg",type="jpeg",quality=88)
     browser.close()

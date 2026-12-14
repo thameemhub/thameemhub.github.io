@@ -2,7 +2,7 @@
 
 [Open the portfolio](https://thameemhub.github.io/) · [Professional documents](https://thameemhub.github.io/#documents)
 
-A responsive React and Three.js portfolio with four interactive case studies, a research notebook, professional experience and a reduced-motion experience.
+A responsive React and GSAP portfolio with four interactive case studies, a research notebook, professional experience and a reduced-motion experience.
 
 ## Development
 
