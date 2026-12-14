@@ -9,8 +9,12 @@
   margin-bottom: 23px;
 }
 .section-kicker > i {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: .7em;
+  width: 1.3em;
   height: 1px;
-  width: 26px;
+  background: var(--red);
 }
 .section-title {
   font: 400 clamp(3.45rem, 5.7vw, 6rem) / 0.96 var(--heading);
@@ -18,7 +22,7 @@
 }
 .section-title > span,
 .closing-title em {
-  color: var(--gold);
+  color: var(--deep-red);
 }
 .section-title em {
   font:
@@ -90,7 +94,7 @@
 .skill-details {
   min-height: 125px;
   padding-left: 17px;
-  border-left: 2px solid var(--gold);
+  border-left: 2px solid var(--deep-red);
   margin-top: 25px;
 }
 .skill-details h3 {
@@ -340,7 +344,7 @@
   margin-right: 8px;
 }
 .work-index [aria-current] span {
-  color: var(--gold);
+  color: var(--deep-red);
 }
 .case-dialog {
   padding: 0;
@@ -545,7 +549,7 @@ details[open] > summary svg {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--deep-red);
   left: -4px;
   top: 8px;
 }
@@ -667,7 +671,7 @@ details[open] > summary svg {
   letter-spacing: -0.03em;
 }
 .contact-email svg {
-  color: var(--gold);
+  color: var(--deep-red);
 }
 .contact-links {
   gap: 24px;
@@ -890,9 +894,6 @@ details[open] > summary svg {
   color: #765f44;
   font: italic 1em/1 var(--heading);
 }
-.section-kicker i {
-  display: none;
-}
 .section-kicker,
 .visual-meta,
 .period-label,
@@ -940,7 +941,7 @@ details[open] > summary svg {
 }
 .skill-network button.selected {
   background: var(--sand);
-  border-color: var(--gold);
+  border-color: var(--deep-red);
 }
 .icon-btn {
   color: var(--ink);

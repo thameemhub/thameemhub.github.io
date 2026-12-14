@@ -16,7 +16,9 @@ export function Hero({ documents }: { documents: DocumentsAvailable }) {
     <section id="home" className="hero">
       <div className="hero-body wrap">
         <div className="hero-text">
-          <div className="eyebrow">{contact.name}</div>
+          <div className="eyebrow">
+            <span>{contact.name}</span>
+          </div>
           <h1>
             <span className="line">
               <span className="line-inner">Building</span>
@@ -59,15 +61,36 @@ export function Hero({ documents }: { documents: DocumentsAvailable }) {
           </div>
         </div>
         <div className="portrait-frame">
-          <img
-            src="/images/portrait.webp"
-            srcSet="/images/portrait-small.webp 448w, /images/portrait.webp 660w"
-            sizes="(max-width:700px) 90vw, 44vw"
-            width="660"
-            height="660"
-            loading="eager"
-            alt="Mohammed Thameem Sulthan M in a black blazer and white shirt"
-          />
+          <svg
+            className="portrait-thread"
+            viewBox="0 0 400 465"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <g fill="none" stroke="currentColor" strokeWidth=".85">
+              <path d="M404 -4 10 145 M404 -4 160 257 M404 -4 330 325 M404 -4 407 262" />
+              <path d="M318 29 Q329 44 350 54 Q369 61 386 77 M241 59 Q262 91 302 105 Q333 115 366 160 M143 96 Q179 147 243 168 Q310 191 349 244" />
+            </g>
+            <path
+              className="thread-ink"
+              pathLength="1"
+              d="M404 -4 241 59 Q262 91 302 105"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            />
+          </svg>
+          <div className="portrait-subject">
+            <img
+              src="/images/portrait.webp"
+              srcSet="/images/portrait-small.webp 448w, /images/portrait.webp 660w"
+              sizes="(max-width:700px) 90vw, 44vw"
+              width="660"
+              height="660"
+              loading="eager"
+              alt="Mohammed Thameem Sulthan M in a black blazer and white shirt"
+            />
+          </div>
         </div>
       </div>
       <div className="hero-foot wrap">

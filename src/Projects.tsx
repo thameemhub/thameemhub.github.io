@@ -427,7 +427,15 @@ function Slide({
       </button>
       <div className="work-info">
         <div className="section-kicker">{p.chapter}</div>
-        <h3>{p.title}</h3>
+        <h3>
+          <button
+            className="project-title"
+            tabIndex={hidden ? -1 : 0}
+            onClick={() => onOpen({ index, tab: "case" })}
+          >
+            {p.title}
+          </button>
+        </h3>
         <p>{p.solution}</p>
         <div className="tags">
           {p.stack.slice(0, 4).map((v) => (

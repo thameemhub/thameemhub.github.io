@@ -67,7 +67,8 @@ function runRoute(pop: boolean) {
     if (nextFigure && key) nextFigure.style.viewTransitionName = "folio-sheet";
     if (!match) {
       const target = document.getElementById(location.hash.slice(1) || "home");
-      if (pop && (before || !location.hash)) window.scrollTo({ top: state.y, behavior: "instant" });
+      if (pop && (before || !location.hash))
+        window.scrollTo({ top: state.y, behavior: "instant" });
       else target?.scrollIntoView({ behavior: "instant" });
       if (!before && target) {
         target.setAttribute("tabindex", "-1");
@@ -119,7 +120,105 @@ function runRoute(pop: boolean) {
     clean();
   }
 }
+function mountPortraitInteractions() {
+  const frame = document.querySelector<HTMLElement>(".portrait-frame");
+  if (!frame) return () => {};
+  const media = gsap.matchMedia();
+  media.add("(prefers-reduced-motion: no-preference)", () => {
+    let visible = false;
+    let tick = 0;
+    const update = () => {
+      tick = 0;
+      if (visible)
+        frame.style.setProperty("--drift", Math.min(5, scrollY * 0.018) + "px");
+    };
+    const onScroll = () => {
+      if (visible && !tick) tick = requestAnimationFrame(update);
+    };
+    const observer = new IntersectionObserver(([item]) => {
+      visible = item.isIntersecting;
+      frame.toggleAttribute("data-visible", visible);
+      if (visible) update();
+    });
+    observer.observe(frame);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(tick);
+      frame.removeAttribute("data-visible");
+      frame.style.removeProperty("--drift");
+      window.removeEventListener("scroll", onScroll);
+    };
+  });
+  media.add(
+    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    () => {
+      const listeners = new AbortController();
+      document
+        .querySelectorAll<HTMLElement>(
+          ".portrait-frame,.hero-actions .primary,.work-visual",
+        )
+        .forEach((el) => {
+          const clear = () => {
+            el.style.removeProperty("--px");
+            el.style.removeProperty("--py");
+          };
+          const move = (event: PointerEvent) => {
+            if (event.pointerType !== "mouse") return;
+            const rect = el.getBoundingClientRect();
+            el.style.setProperty(
+              "--px",
+              ((event.clientX - rect.left) / rect.width - 0.5) * 8 + "px",
+            );
+            el.style.setProperty(
+              "--py",
+              ((event.clientY - rect.top) / rect.height - 0.5) * 6 + "px",
+            );
+          };
+          el.addEventListener("pointermove", move, {
+            signal: listeners.signal,
+          });
+          el.addEventListener("pointerleave", clear, {
+            signal: listeners.signal,
+          });
+          listeners.signal.addEventListener("abort", clear);
+        });
+      return () => listeners.abort();
+    },
+  );
+  return () => media.revert();
+}
+
 export function mountMotion() {
+  const releasePortrait = mountPortraitInteractions();
+  const navLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>(".short-nav a,.menu-list a"),
+  );
+  const sections = Array.from(
+    document.querySelectorAll<HTMLElement>("main section[id]"),
+  );
+  const markSection = () => {
+    const current =
+      scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+        ? "contact"
+        : (sections
+            .filter(
+              (section) =>
+                section.getBoundingClientRect().top <= innerHeight * 0.32,
+            )
+            .pop()?.id ?? "home");
+    for (const link of navLinks) {
+      if (link.hash === "#" + current)
+        link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  };
+  const sectionObserver = new IntersectionObserver(markSection, {
+    rootMargin: "-31% 0px -68% 0px",
+  });
+  sections.forEach((section) => sectionObserver.observe(section));
+  window.addEventListener("scrollend", markSection);
+  markSection();
   last = entry().step;
   const restore = history.scrollRestoration;
   history.scrollRestoration = "manual";
@@ -190,6 +289,9 @@ export function mountMotion() {
     .forEach((el) => observer.observe(el));
   return () => {
     observer.disconnect();
+    releasePortrait();
+    sectionObserver.disconnect();
+    window.removeEventListener("scrollend", markSection);
     context.revert();
     flight?.skipTransition();
     history.scrollRestoration = restore;

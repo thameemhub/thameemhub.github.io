@@ -5,7 +5,9 @@
   --sand: #e8dfd0;
   --ink: #211f1c;
   --muted: #756b60;
-  --gold: #a68a64;
+  --red: #ff003c;
+  --deep-red: #c8102e;
+  --midnight: #101010;
   --line: #d6ccbc;
   --heading: "Instrument Serif", Georgia, serif;
   --body: Inter, Arial, sans-serif;
@@ -105,7 +107,7 @@ select:focus-visible {
   letter-spacing: -0.045em;
 }
 .brand span {
-  color: var(--gold);
+  color: var(--deep-red);
 }
 .short-nav {
   display: flex;
@@ -208,7 +210,7 @@ select:focus-visible {
   font-weight: inherit;
 }
 .hero h1 em {
-  color: #765f44;
+  color: var(--red);
 }
 .hero-script {
   font: italic clamp(1.45rem, 2.2vw, 2.35rem) / 1.2 var(--heading);
@@ -247,9 +249,9 @@ select:focus-visible {
   border-radius: 0;
 }
 .primary {
-  background: var(--ink);
+  background: var(--midnight);
   color: var(--bg);
-  border-color: var(--ink);
+  border-color: var(--midnight);
 }
 .secondary {
   background: transparent;
@@ -273,14 +275,16 @@ select:focus-visible {
   overflow: clip;
   background: var(--sand);
   aspect-ratio: 4/4.65;
-  border-radius: 48% 48% 0 0;
+  position: relative;
+  isolation: isolate;
+  clip-path: polygon(0 0, 84% 0, 100% 12%, 100% 100%, 0 100%);
 }
 .portrait-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
-  filter: saturate(0.78);
+  filter: saturate(0.85) drop-shadow(3px 0 var(--red));
 }
 .hero-foot {
   border-top: 1px solid var(--line);
@@ -299,7 +303,7 @@ select:focus-visible {
 .scroll-icon {
   width: 1px;
   height: 18px;
-  background: var(--gold);
+  background: var(--deep-red);
 }
 .hero-foot-line {
   flex: 1;
@@ -324,7 +328,7 @@ select:focus-visible {
   display: inline-block;
   width: 5px;
   height: 5px;
-  background: var(--gold);
+  background: var(--deep-red);
   border-radius: 50%;
 }
 @media (max-width: 800px) {
@@ -428,10 +432,10 @@ select:focus-visible {
       border-color 0.24s;
   }
   .hero h1 .line-inner {
-    animation: line-in 0.7s var(--ease) both;
+    animation: line-in 0.7s .08s var(--ease) both;
   }
   .hero h1 .line:nth-child(2) .line-inner {
-    animation-delay: 80ms;
+    animation-delay: .16s;
   }
   .portrait-frame {
     animation: photo-reveal 0.85s var(--ease) both;
@@ -512,10 +516,10 @@ select:focus-visible {
 }
 @keyframes photo-reveal {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: polygon(0 0, 0 0, 0 12%, 0 100%, 0 100%);
   }
   to {
-    clip-path: inset(0);
+    clip-path: polygon(0 0, 84% 0, 100% 12%, 100% 100%, 0 100%);
   }
 }
 @keyframes photo-scale {
@@ -549,5 +553,165 @@ select:focus-visible {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+.brand:has(img) {
+  display: inline-flex;
+  align-items: center;
+}
+.brand img {
+  margin-right: 0.42em;
+}
+.hero .eyebrow {
+  overflow: hidden;
+}
+.hero .eyebrow span {
+  display: block;
+}
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/print-texture.svg");
+  opacity: 0.5;
+  pointer-events: none;
+}
+.portrait-thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #958575;
+  translate: calc(-0.65 * var(--px, 0px)) calc(-0.65 * var(--py, 0px));
+}
+.thread-ink {
+  color: var(--deep-red);
+  stroke-dasharray: 1;
+}
+.portrait-subject {
+  position: absolute;
+  inset: -1.5%;
+  translate: var(--px, 0px) calc(var(--py, 0px) + var(--drift, 0px));
+}
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-bottom: 3px solid var(--red);
+  pointer-events: none;
+}
+.short-nav a {
+  position: relative;
+}
+.short-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.short-nav a:is(:hover, :focus-visible, [aria-current])::after {
+  transform: scaleX(1);
+}
+.short-nav a:is(:hover, [aria-current]),
+.menu-list a[aria-current] {
+  color: var(--deep-red);
+  text-decoration: none;
+}
+.btn.primary:hover {
+  background: var(--deep-red);
+  border-color: var(--deep-red);
+}
+.btn.secondary:hover {
+  border-color: var(--deep-red);
+}
+.project-title {
+  display: block;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: left;
+}
+.project-title:is(:hover, :focus-visible) {
+  color: var(--deep-red);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .eyebrow span {
+    animation: line-in 0.64s var(--ease) both;
+  }
+  .thread-ink {
+    animation: draw-thread 0.8s 0.16s var(--ease) both;
+  }
+  .portrait-frame[data-visible] .portrait-subject {
+    animation: portrait-breathe 7s ease-in-out 2 alternate;
+  }
+  .short-nav a::after,
+  .portrait-subject,
+  .portrait-thread,
+  .project-title,
+  .hero-actions .primary {
+    transition:
+      translate 0.24s ease-out,
+      transform 0.24s var(--ease),
+      color 0.24s,
+      background-color 0.24s,
+      border-color 0.24s;
+  }
+  html[data-travel="forward"]::view-transition-new(root) {
+    box-shadow: -2px 0 var(--red);
+  }
+  html[data-travel="back"]::view-transition-new(root) {
+    box-shadow: 2px 0 var(--red);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait-frame:hover::after {
+    animation: scan-portrait 0.75s var(--ease);
+  }
+  .hero-actions .primary {
+    translate: var(--px, 0px) var(--py, 0px);
+  }
+  .project-title:hover {
+    translate: 4px 0;
+  }
+  .work-visual,
+  .project-title {
+    cursor:
+      url("/images/open-cursor.svg") 13 13,
+      pointer;
+  }
+  .work-visual .project-art {
+    clip-path: inset(0);
+    transition:
+      clip-path 0.24s var(--ease),
+      scale 0.24s var(--ease),
+      translate 0.24s ease-out;
+  }
+  .work-visual:hover .project-art {
+    clip-path: inset(1%);
+    translate: var(--px, 0px) var(--py, 0px);
+  }
+}
+@keyframes draw-thread {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes portrait-breathe {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.012;
+  }
+}
+@keyframes scan-portrait {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
   }
 }
