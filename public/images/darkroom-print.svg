@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="465" viewBox="0 0 400 465" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="screen" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <circle cx="2" cy="2" r="1.1" fill="#f5f0e6" opacity=".33"/>
+    </pattern>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1m-1 9 9-9m-1 10 2-2" stroke="#e8dfd0" opacity=".18"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="465" fill="#292729"/>
+  <path d="M0 0h305L0 242z" fill="#991c36"/>
+  <path d="M0 0h283L0 224z" fill="url(#screen)"/>
+  <path d="m0 275 400-206v8L0 286z" fill="#ff003c"/>
+  <path d="m0 295 400-207M0 300 230 181" stroke="#f5f0e6" opacity=".55"/>
+  <path d="m400 124-204 131v210h204z" fill="url(#hatch)"/>
+  <g fill="none" stroke="#cbbfb1" opacity=".45" stroke-width=".8">
+    <path d="m394 -15-204 255m204-255-68 282m68-282 19 197M357 32q12 10 23 8m-55 33q24 5 47 4m-88 51q35 0 75-1"/>
+    <path d="M14 28V14h14m344 437h14v-14"/>
+  </g>
+</svg>

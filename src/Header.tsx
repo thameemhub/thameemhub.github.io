@@ -41,6 +41,7 @@ export function Header() {
       <a href="#main" className="skip">
         Skip to content
       </a>
+      <i className="travel-slash" aria-hidden="true" />
       <header className="top">
         <div className="wrap nav-wrap">
           <a href="#home" className="brand">
@@ -48,6 +49,18 @@ export function Header() {
             Thameem Sulthan<span>.</span>
           </a>
           <nav className="short-nav" aria-label="Primary navigation">
+            <svg
+              className="nav-thread"
+              viewBox="0 0 240 12"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M0 3 Q40 14 80 4 Q127 13 166 4 Q203 12 240 2"
+                fill="none"
+                stroke="currentColor"
+              />
+            </svg>
             <a href="#work">Work</a>
             <a href="#research">Research</a>
             <a href="#contact">Contact</a>

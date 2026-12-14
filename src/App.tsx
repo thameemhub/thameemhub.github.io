@@ -291,7 +291,10 @@ export default function App() {
       </main>
       <footer className="footer">
         <div className="wrap">
-          <span>© 2026 {contact.name}</span>
+          <span className="signed-footer">
+            <img src="/mark.svg" width="21" height="21" alt="" />© 2026{" "}
+            {contact.name}
+          </span>
           <em>Learning Now and Leading Next!</em>
           <a href="#home">Back to top</a>
         </div>

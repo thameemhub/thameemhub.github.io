@@ -9,7 +9,7 @@ with sync_playwright() as p:
     page.goto(os.environ.get("PORTFOLIO_URL","http://127.0.0.1:4173")+"/#home",wait_until="networkidle")
     page.evaluate("document.fonts.ready")
     page.add_style_tag(content="""
-      .top,.hero-foot,.hero-actions,.hero-minor{display:none!important}
+      .top,.hero-foot,.hero-actions,.hero-minor,.portrait-caption button{display:none!important}
       .hero-body{min-height:630px;padding-block:28px}
       .hero h1{font-size:106px}
     """)

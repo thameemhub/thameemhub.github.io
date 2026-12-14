@@ -284,7 +284,7 @@ select:focus-visible {
   height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
-  filter: saturate(0.85) drop-shadow(3px 0 var(--red));
+  filter: saturate(0.85) var(--print-edge, drop-shadow(3px 0 var(--red)));
 }
 .hero-foot {
   border-top: 1px solid var(--line);
@@ -406,7 +406,7 @@ select:focus-visible {
     font-size: 0.91rem;
     margin: 12px 0;
   }
-  .portrait-frame {
+  .portrait-plate {
     grid-column: 2;
     grid-row: 4;
     width: 100%;
@@ -432,10 +432,10 @@ select:focus-visible {
       border-color 0.24s;
   }
   .hero h1 .line-inner {
-    animation: line-in 0.7s .08s var(--ease) both;
+    animation: line-in 0.7s 0.08s var(--ease) both;
   }
   .hero h1 .line:nth-child(2) .line-inner {
-    animation-delay: .16s;
+    animation-delay: 0.16s;
   }
   .portrait-frame {
     animation: photo-reveal 0.85s var(--ease) both;
@@ -659,12 +659,6 @@ select:focus-visible {
       background-color 0.24s,
       border-color 0.24s;
   }
-  html[data-travel="forward"]::view-transition-new(root) {
-    box-shadow: -2px 0 var(--red);
-  }
-  html[data-travel="back"]::view-transition-new(root) {
-    box-shadow: 2px 0 var(--red);
-  }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .portrait-frame:hover::after {
@@ -713,5 +707,203 @@ select:focus-visible {
   }
   to {
     transform: translateY(0);
+  }
+}
+.portrait-plate {
+  margin: 0;
+  min-width: 0;
+}
+.portrait-caption,
+.signed-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.portrait-caption {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.print-signature {
+  font:
+    italic clamp(0.86rem, 1.5vw, 1.25rem) / 1.2 "Segoe Print",
+    "Bradley Hand",
+    var(--heading);
+  color: var(--ink);
+  rotate: -2deg;
+}
+.portrait-caption button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font: 0.71rem/1 var(--mono);
+  color: var(--muted);
+}
+.portrait-caption button[aria-pressed="true"] {
+  color: var(--deep-red);
+}
+.exposure-icon {
+  font:
+    1.35rem/1 Georgia,
+    serif;
+  color: var(--deep-red);
+}
+.darkroom-print,
+.exposure-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.darkroom-print {
+  background: #292729 url("/images/darkroom-print.svg") center / cover;
+}
+.exposure-light {
+  inset: -15%;
+  background: radial-gradient(
+    ellipse at 34% 18%,
+    rgba(255, 212, 177, 0.27),
+    transparent 48%
+  );
+  translate: calc(var(--px, 0px) * 4) calc(var(--py, 0px) * 4);
+}
+.portrait-plate[data-darkroom] {
+  --print-mask: polygon(-16% -15%, 116% -15%, 116% 101%, -1% 101%);
+  --print-edge: drop-shadow(-1.5px 0 #95c4c4) drop-shadow(3px 0 #ff003c);
+}
+.darkroom-print {
+  clip-path: var(
+    --print-mask,
+    polygon(116% -15%, 116% -15%, 116% 101%, 101% 101%)
+  );
+}
+
+.nav-thread,
+.travel-slash {
+  display: none;
+  pointer-events: none;
+}
+@media (min-width: 801px) {
+  .hero h1 .line:nth-child(2) {
+    margin-left: 0.22em;
+  }
+  .hero-script {
+    margin-left: 1.25em;
+  }
+}
+@media (max-width: 600px) {
+  .print-signature {
+    display: none;
+  }
+  .portrait-caption {
+    justify-content: flex-end;
+  }
+  .portrait-caption button {
+    font-size: 0.65rem;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .portrait-frame:hover {
+    --print-mask: polygon(-16% -15%, 116% -15%, 116% 101%, -1% 101%);
+    --print-edge: drop-shadow(-1.5px 0 #95c4c4) drop-shadow(3px 0 #ff003c);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .darkroom-print {
+    transition: clip-path 0.68s var(--ease);
+  }
+  .exposure-light {
+    transition: translate 0.28s ease-out;
+  }
+  .portrait-caption button .exposure-icon {
+    transition: rotate 0.28s cubic-bezier(0.25, 0.85, 0.35, 1.1);
+  }
+  .portrait-caption button[aria-pressed="true"] .exposure-icon {
+    rotate: 180deg;
+  }
+  .hero-actions .primary {
+    position: relative;
+  }
+  .hero-actions .primary:is(:hover, :focus-visible)::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 1px solid var(--deep-red);
+    pointer-events: none;
+    animation: sense-pulse 0.28s ease-out both;
+  }
+  html:is([data-travel="forward"], [data-travel="back"]) .travel-slash {
+    display: block;
+    position: fixed;
+    z-index: 19;
+    left: 50%;
+    top: 0;
+    height: 100dvh;
+    width: 3px;
+    background: var(--red);
+    view-transition-name: route-ink;
+    transform: skewX(-13deg);
+  }
+  html[data-travel] .short-nav {
+    position: relative;
+  }
+  html[data-travel] .nav-thread {
+    display: block;
+    position: absolute;
+    inset: 100% 0 auto;
+    width: 100%;
+    height: 9px;
+    color: var(--deep-red);
+    view-transition-name: nav-filament;
+  }
+  ::view-transition-old(route-ink),
+  ::view-transition-old(nav-filament) {
+    display: none;
+  }
+  ::view-transition-new(route-ink) {
+    animation: slash-pass 0.88s var(--ease) both;
+  }
+  html[data-travel="back"]::view-transition-new(route-ink) {
+    animation-direction: reverse;
+  }
+  ::view-transition-new(nav-filament) {
+    animation: thread-pass 0.88s var(--ease) both;
+  }
+  html[data-travel="back"]::view-transition-new(nav-filament) {
+    animation-direction: reverse;
+  }
+}
+@keyframes sense-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.045, 1.16);
+    opacity: 0;
+  }
+}
+@keyframes slash-pass {
+  0% {
+    translate: 65vw 0;
+    opacity: 0;
+  }
+  22%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    translate: -65vw 0;
+    opacity: 0;
+  }
+}
+@keyframes thread-pass {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  48% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
   }
 }

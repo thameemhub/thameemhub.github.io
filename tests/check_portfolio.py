@@ -78,6 +78,13 @@ def test():
         assert not mp.locator(".intro").count()
         assert not any("renderer-" in url for url in mp.evaluate("performance.getEntriesByType('resource').map(e=>e.name)"))
         screenshot(mp,"mobile.png")
+        darkroom = mp.get_by_role("button", name="Darkroom")
+        darkroom.tap()
+        assert darkroom.get_attribute("aria-pressed") == "true"
+        assert mp.locator(".darkroom-print").evaluate("el => getComputedStyle(el).transitionDuration") == "0s"
+        darkroom.focus()
+        mp.keyboard.press("Space")
+        assert darkroom.get_attribute("aria-pressed") == "false"
         mp.get_by_role("button",name="Open navigation").click()
         mp.get_by_role("navigation").get_by_role("link",name="Work",exact=True).click()
         mp.locator("#site-menu").wait_for(state="hidden")
