@@ -254,7 +254,9 @@ export function mountMotion() {
       context.add(() =>
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
-          const wrap = e.target.firstElementChild;
+          const wrap = e.target.matches(".projects")
+            ? e.target.querySelector(".work-sticky > .wrap")
+            : e.target.firstElementChild;
           if (!wrap) return;
           gsap.fromTo(
             wrap,
@@ -267,8 +269,10 @@ export function mountMotion() {
               clearProps: "transform",
             },
           );
+          const lines = wrap.querySelectorAll(".line-inner");
+          if (!lines.length) return;
           gsap.fromTo(
-            wrap.querySelectorAll(".line-inner"),
+            lines,
             { yPercent: 105 },
             {
               yPercent: 0,
@@ -285,7 +289,7 @@ export function mountMotion() {
     { threshold: 0 },
   );
   document
-    .querySelectorAll(".section-block")
+    .querySelectorAll(".section-block, .projects")
     .forEach((el) => observer.observe(el));
   return () => {
     observer.disconnect();

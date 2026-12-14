@@ -1,10 +1,8 @@
 import { Heading } from "./Heading";
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
 import { projects, type CaseStudy } from "./content";
 import { Icon } from "./icons";
 import { closeProject, navigate, projectRoute } from "./motion";
-const accents = ["#76603f", "#655e4c", "#72614e", "#805e42"];
 const sample = [
   "https://example.test/inbox",
   "Battery and thermal sample",
@@ -97,7 +95,10 @@ export function ProjectArt({
             })}
           </g>
           <circle cx="195" cy="100" r="63" strokeDasharray="2 6" />
-          <path d="m195 48 42 23v50l-42 24-42-24V71z" fill="#E8DFD0" />
+          <path
+            d="m195 48 42 23v50l-42 24-42-24V71z"
+            fill="var(--diagram-fill, var(--sand))"
+          />
           <path
             d="m195 67 23 9v21c0 19-23 31-23 31s-23-12-23-31V76z"
             strokeWidth="2"
@@ -146,7 +147,7 @@ export function ProjectArt({
           <g transform="translate(195 83)">
             <path
               d="m-31-33 18-15h29l20 17-1 38-23 30h-20l-24-28z"
-              fill="#E8DFD0"
+              fill="var(--diagram-fill, var(--sand))"
             />
             <path d="m-31-33 18 15 29-30-4 34 24-17M-32 9l19-27 12 21 13-17 23 21M-32 9l31-6 36 4m-36-4-7 34m7-34 13 34m-43-70 8 42 18 14 21-14 8-40" />
           </g>
@@ -173,7 +174,11 @@ export function ProjectArt({
                 width="78"
                 height="128"
                 fill="none"
-                stroke={i === 2 ? "#76532d" : "currentColor"}
+                stroke={
+                  i === 2
+                    ? "var(--diagram-highlight, var(--deep-red))"
+                    : "currentColor"
+                }
                 strokeDasharray={i === 2 ? "0" : "5 3"}
               />
               <text x={x - 36} y="183">
@@ -334,7 +339,6 @@ function CaseDialog({
       className="case-dialog"
       data-project={p.id}
       aria-labelledby="case-title"
-      style={{ "--accent": accents[selected.index] } as CSSProperties}
     >
       <div className="dialog-inner">
         <div className="dialog-top">
@@ -348,10 +352,12 @@ function CaseDialog({
             <Icon name="close" />
           </button>
         </div>
-        <div className="case-figure">
-          <ProjectArt index={selected.index} />
-        </div>
-        <h2 id="case-title">{p.title}</h2>
+        <header className="case-cover">
+          <div className="case-figure">
+            <ProjectArt index={selected.index} />
+          </div>
+          <h2 id="case-title">{p.title}</h2>
+        </header>
         <div className="switches">
           <button aria-pressed={tab === "case"} onClick={() => setTab("case")}>
             Case study
@@ -407,11 +413,7 @@ function Slide({
   hidden: boolean;
 }) {
   return (
-    <article
-      className="work-slide"
-      aria-hidden={hidden || undefined}
-      style={{ "--accent": accents[index] } as CSSProperties}
-    >
+    <article className="work-slide" aria-hidden={hidden || undefined}>
       <button
         className="work-visual"
         id={"figure-" + p.id}
@@ -421,7 +423,7 @@ function Slide({
       >
         <div className="visual-meta mono">
           <span>PROJECT {String(index + 1).padStart(2, "0")}</span>
-          <span>ILLUSTRATION</span>
+          <span>{p.shortName}</span>
         </div>
         <ProjectArt index={index} />
       </button>

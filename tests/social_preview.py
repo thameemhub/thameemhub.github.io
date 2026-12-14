@@ -10,7 +10,7 @@ with sync_playwright() as p:
     page.evaluate("document.fonts.ready")
     page.add_style_tag(content="""
       .top,.hero-foot,.hero-actions,.hero-minor,.portrait-caption button{display:none!important}
-      .hero-body{min-height:630px;padding-block:28px}
+      .cover{height:630px;padding-top:22px}.portrait-frame{height:355px}
       .hero h1{font-size:106px}
     """)
     page.locator(".hero").screenshot(path=Path(__file__).resolve().parents[1]/"public/images/social-preview.jpg",type="jpeg",quality=88)

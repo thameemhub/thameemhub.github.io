@@ -6,43 +6,31 @@ const clusters = [
     name: "Machine learning",
     tools: ["XGBoost", "Python"],
     work: [0, 1],
-    x: 20,
-    y: 22,
   },
   {
     name: "Computer vision",
     tools: ["Detectron2", "OpenCV", "PyTorch"],
     work: [3],
-    x: 77,
-    y: 19,
   },
   {
     name: "RAG & LLMs",
     tools: ["LangChain", "Qdrant", "Piper"],
     work: [2],
-    x: 87,
-    y: 55,
   },
   {
     name: "Agentic systems",
     tools: ["Python", "LangChain"],
     work: [1],
-    x: 71,
-    y: 83,
   },
   {
     name: "Data science",
     tools: ["DuckDB", "Jupyter"],
     work: [1, 3],
-    x: 29,
-    y: 83,
   },
   {
     name: "Backend systems",
     tools: ["FastAPI", "WebSocket"],
     work: [0, 2],
-    x: 12,
-    y: 53,
   },
 ];
 export function Skills() {
@@ -73,43 +61,17 @@ export function Skills() {
           </div>
         </div>
         <div className="skill-network">
-          <svg
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            {clusters.map((n, i) => (
-              <g key={n.name}>
-                <path
-                  d={
-                    "M50 50 L" +
-                    n.x +
-                    " " +
-                    n.y +
-                    " L" +
-                    clusters[(i + 1) % 6].x +
-                    " " +
-                    clusters[(i + 1) % 6].y
-                  }
-                  fill="none"
-                  stroke={selected === i ? "#A68A64" : "#D6CCBC"}
-                  strokeWidth=".32"
-                />
-              </g>
-            ))}
-          </svg>
-          <div className="core">AI</div>
           {clusters.map((n, i) => (
             <button
               key={n.name}
               className={i === selected ? "selected" : ""}
               aria-pressed={i === selected}
-              style={{ left: n.x + "%", top: n.y + "%" }}
               onFocus={() => choose(i)}
               onMouseEnter={() => choose(i)}
               onClick={() => choose(i)}
             >
-              {n.name}
+              <span>{n.name}</span>
+              <span aria-hidden="true">↗</span>
             </button>
           ))}
         </div>

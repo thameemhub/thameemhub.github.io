@@ -32,7 +32,13 @@ function Profile() {
       <div className="wrap">
         <SectionKicker>About me</SectionKicker>
         <div className="about-layout">
-          <Heading lines={["Research mindset.", "Engineering practice."]} />
+          <div>
+            <Heading lines={["Research mindset.", "Engineering practice."]} />{" "}
+            <blockquote>
+              “Intelligence is not just about learning patterns. It is about
+              connecting ideas and turning them into meaningful solutions.”
+            </blockquote>
+          </div>
           <div>
             <p className="lead">
               I study AI &amp; Data Science at St. Joseph’s College of
@@ -50,10 +56,6 @@ function Profile() {
             </p>
           </div>
         </div>
-        <blockquote>
-          “Intelligence is not just about learning patterns. It is about
-          connecting ideas and turning them into meaningful solutions.”
-        </blockquote>
       </div>
     </section>
   );
@@ -242,32 +244,36 @@ function Contact() {
     <section id="contact" className="contact section-block">
       <div className="wrap">
         <SectionKicker>Contact</SectionKicker>
-        <h2 className="closing-title">
-          Every connection
-          <br />
-          starts with a <em>conversation.</em>
-        </h2>
-        <p>
-          For research collaborations, internships and conversations about
-          applied AI.
-        </p>
-        <a className="contact-email" href={"mailto:" + contact.email}>
-          <Icon name="mail" size={24} />
-          {contact.email}
-        </a>
-        <div className="contact-links">
-          <a href={contact.linkedin} target="_blank" rel="noreferrer">
-            <Icon name="linkedin" />
-            LinkedIn
-          </a>
-          <a href={contact.github} target="_blank" rel="noreferrer">
-            <Icon name="github" />
-            GitHub
-          </a>
-          <a href="#documents">
-            <Icon name="file" />
-            Résumé &amp; CV
-          </a>
+        <div className="contact-spread">
+          <h2 className="closing-title">
+            Every connection
+            <br />
+            starts with a <em>conversation.</em>
+          </h2>
+          <div className="contact-address">
+            <p>
+              For research collaborations, internships and conversations about
+              applied AI.
+            </p>
+            <a className="contact-email" href={"mailto:" + contact.email}>
+              <Icon name="mail" size={24} />
+              {contact.email}
+            </a>
+            <div className="contact-links">
+              <a href={contact.linkedin} target="_blank" rel="noreferrer">
+                <Icon name="linkedin" />
+                LinkedIn
+              </a>
+              <a href={contact.github} target="_blank" rel="noreferrer">
+                <Icon name="github" />
+                GitHub
+              </a>
+              <a href="#documents">
+                <Icon name="file" />
+                Résumé &amp; CV
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

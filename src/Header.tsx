@@ -44,9 +44,9 @@ export function Header() {
       <i className="travel-slash" aria-hidden="true" />
       <header className="top">
         <div className="wrap nav-wrap">
-          <a href="#home" className="brand">
+          <a href="#home" className="brand" aria-label="Thameem Sulthan, home">
             <img src="/mark.svg" width="25" height="25" alt="" />
-            Thameem Sulthan<span>.</span>
+            MTS<span>.</span>
           </a>
           <nav className="short-nav" aria-label="Primary navigation">
             <svg
@@ -93,7 +93,7 @@ export function Header() {
         }}
       >
         <div className="wrap menu-head">
-          <span className="brand">Thameem Sulthan.</span>
+          <span className="brand">Contents</span>
           <button
             autoFocus
             onClick={() => void close()}

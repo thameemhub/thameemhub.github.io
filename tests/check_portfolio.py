@@ -30,7 +30,7 @@ def test():
         page.evaluate("document.fonts.ready")
         check_layout(page, "desktop")
         screenshot(page, "desktop.png")
-        assert page.locator("h1").inner_text().replace("\n"," ") == "Building intelligence."
+        assert page.get_by_role("heading", level=1).get_attribute("aria-label") == "Mohammed Thameem Sulthan M"
         assert page.locator(".work-slide").count() == 4
         assert page.evaluate("Array.from(document.links).filter(a => a.getAttribute('href').startsWith('#')).every(a => document.getElementById(a.hash.slice(1)))")
         for kind,filename in [("resume","Mohammed Thameem Sulthan M - RESUME.pdf"),("cv","CV.pdf")]:
